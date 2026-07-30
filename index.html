@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>kabu-koala — Threads 向け投資・経済トピック配信ボット</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --muted:#5c5c5c; --bg:#fff; --line:#e3e3e3; --accent:#2f6f4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e8e8; --muted:#a0a0a0; --bg:#161616; --line:#333; --accent:#7fc4a0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 1.25rem; background:var(--bg); color:var(--fg);
+         font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         line-height:1.85; font-size:16px; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 0 5rem; }
+  h1 { font-size:1.9rem; line-height:1.35; margin:0 0 .3rem; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); margin:0 0 2.5rem; }
+  h2 { font-size:1.15rem; margin:2.75rem 0 .75rem; padding-bottom:.4rem; border-bottom:1px solid var(--line); }
+  h3 { font-size:1rem; margin:1.75rem 0 .4rem; }
+  p, li { margin:.5rem 0; }
+  ul { padding-left:1.3rem; }
+  code { background:rgba(127,127,127,.14); padding:.1rem .35rem; border-radius:3px;
+         font-size:.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color:var(--accent); }
+  .en { color:var(--muted); font-size:.92rem; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.94rem; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+  th { background:rgba(127,127,127,.08); font-weight:600; white-space:nowrap; }
+  footer { margin-top:4rem; padding-top:1.25rem; border-top:1px solid var(--line);
+           color:var(--muted); font-size:.9rem; }
+  .hr-soft { border:0; border-top:1px solid var(--line); margin:3rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>kabu-koala</h1>
+<p class="tagline">
+  投資・経済の一次情報を、中立なトーンで日本語に翻訳して Threads に配信する自動運用ボットです。<br>
+  <span class="en">An automated bot that translates primary sources on investing and the economy into plain, neutral Japanese and publishes them on Threads.</span>
+</p>
+
+<h2>これは何か / What this is</h2>
+<p>
+  kabu-koala は、株式会社ポイマが<strong>自社で保有する Threads アカウント1つ（<a href="https://www.threads.com/@kabu_koala" rel="noopener">@kabu_koala</a>）</strong>を運用するために自社開発した、社内向けの自動化ツールです。
+  一般に公開されたサービスではなく、第三者にアカウントを接続させたり、第三者へデータを提供したりすることはありません。
+</p>
+<p class="en">
+  kabu-koala is an in-house automation tool built by Poima Inc. to operate a single Threads account that we own
+  (<a href="https://www.threads.com/@kabu_koala" rel="noopener">@kabu_koala</a>). It is not a consumer product: no third party can connect an
+  account to it, and we do not provide data to any third party.
+</p>
+
+<h2>何をするか / What it does</h2>
+<ul>
+  <li>公開されている経済ニュース・統計・株価データを収集し、その日に扱う話題を選びます。</li>
+  <li>株価などの数値は決定論的なデータソースから組み立て、生成AIには数字を作らせません。</li>
+  <li>予測・投資推奨・断定的な表現を行わないという編集方針を、機械的な検査で担保しています。</li>
+  <li><strong>投稿はすべて、人間が Slack 上で1件ずつ承認したものだけが配信されます。</strong></li>
+  <li>配信後は自アカウントの表示回数（views）を記録し、どの伝え方が読まれたかを検証します。</li>
+</ul>
+<p class="en">
+  We collect publicly available economic news, statistics and market data; select the day's topics; build all numeric figures
+  deterministically from data sources rather than from a language model; enforce an editorial policy that forbids forecasts,
+  investment recommendations and assertive claims; and publish only posts that a human has individually approved in Slack.
+  After publishing, we record the view count of our own posts to learn which explanations were read.
+</p>
+
+<h2>Threads API の利用について / Use of the Threads API</h2>
+<p>
+  本ツールは Meta の Threads API を、以下の目的に限って利用します。
+</p>
+<table>
+  <tr><th>権限 / Permission</th><th>用途 / Purpose</th></tr>
+  <tr>
+    <td><code>threads_basic</code><br><code>threads_content_publish</code><br><code>threads_manage_replies</code><br><code>threads_read_replies</code><br><code>threads_delete</code></td>
+    <td>自社アカウントでの投稿・返信の作成、投稿の管理と削除。<br>
+        <span class="en">Creating posts and replies on our own account, and managing or deleting them.</span></td>
+  </tr>
+  <tr>
+    <td><code>threads_manage_insights</code></td>
+    <td>自社アカウントの投稿の表示回数を取得し、発信内容の改善に用います。<br>
+        <span class="en">Retrieving view counts for our own posts to improve what we publish.</span></td>
+  </tr>
+  <tr>
+    <td><code>threads_keyword_search</code></td>
+    <td>経済・投資に関する話題で、いま多くの人が読んでいる公開投稿を見つけるために使います。
+        見つけた投稿には、宣伝を含まない補足情報を1つ加える返信を（人間の承認を経て）行います。<br>
+        <span class="en">Finding public posts about the economy that people are currently reading, so that we can reply with one piece of
+        substantive context. Every such reply is reviewed and approved by a human before it is sent.</span></td>
+  </tr>
+  <tr>
+    <td><code>threads_profile_discovery</code></td>
+    <td>返信先の候補が実在する発信者かを確認し、返信の頻度を適切に抑えるために、公開プロフィールの
+        フォロワー数を参照します。<br>
+        <span class="en">Checking the public follower count of a candidate author, so that we can verify the account is a real publisher
+        and keep our reply volume conservative.</span></td>
+  </tr>
+</table>
+<p>
+  返信は<strong>1日あたり3件まで</strong>に制限し、<strong>同一の相手には7日間再度返信しません</strong>。宣伝・外部リンク・勧誘は返信に含めません。
+  これは、返信を受け取る側にとって迷惑にならない範囲でのみ本機能を用いるための、運用上の上限です。
+</p>
+<p class="en">
+  Replies are capped at 3 per day, and we do not reply to the same author twice within 7 days. Replies never contain promotion,
+  external links or solicitation. These are self-imposed limits to ensure the feature is only used in a way that is welcome to the
+  person receiving the reply.
+</p>
+
+<h2>運営者 / Operator</h2>
+<table>
+  <tr><th>運営者 / Operator</th><td>株式会社ポイマ / Poima Inc.</td></tr>
+  <tr><th>連絡先 / Contact</th><td><a href="mailto:info@poima.co.jp">info@poima.co.jp</a></td></tr>
+  <tr><th>運用アカウント / Account</th><td><a href="https://www.threads.com/@kabu_koala" rel="noopener">@kabu_koala</a></td></tr>
+</table>
+
+<hr class="hr-soft">
+<footer>
+  <p><a href="/privacy/">プライバシーポリシー / Privacy Policy</a></p>
+  <p>&copy; 株式会社ポイマ</p>
+</footer>
+
+</main>
+</body>
+</html>

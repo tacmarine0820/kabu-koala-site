@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>プライバシーポリシー / Privacy Policy — kabu-koala</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --muted:#5c5c5c; --bg:#fff; --line:#e3e3e3; --accent:#2f6f4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e8e8; --muted:#a0a0a0; --bg:#161616; --line:#333; --accent:#7fc4a0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 1.25rem; background:var(--bg); color:var(--fg);
+         font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         line-height:1.85; font-size:16px; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 0 5rem; }
+  h1 { font-size:1.7rem; margin:0 0 .3rem; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 2.5rem; font-size:.95rem; }
+  h2 { font-size:1.08rem; margin:2.5rem 0 .6rem; padding-bottom:.35rem; border-bottom:1px solid var(--line); }
+  p, li { margin:.5rem 0; }
+  ul { padding-left:1.3rem; }
+  a { color:var(--accent); }
+  .en { color:var(--muted); font-size:.92rem; display:block; margin-top:.35rem; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.94rem; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+  th { background:rgba(127,127,127,.08); font-weight:600; white-space:nowrap; }
+  footer { margin-top:4rem; padding-top:1.25rem; border-top:1px solid var(--line);
+           color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>プライバシーポリシー / Privacy Policy</h1>
+<p class="sub">
+  kabu-koala（Threads アカウント <a href="https://www.threads.com/@kabu_koala" rel="noopener">@kabu_koala</a>）<br>
+  制定日 / Effective date: 2026-07-30
+</p>
+
+<p>
+  株式会社ポイマ（以下「当社」）は、当社が自社運用する Threads アカウントのための自動化ツール
+  「kabu-koala」における情報の取り扱いについて、以下のとおり定めます。
+  <span class="en">Poima Inc. ("we") sets out below how information is handled in kabu-koala, an in-house automation tool
+  we use to operate a Threads account that we own.</span>
+</p>
+
+<h2>1. 本ツールの性質 / Nature of this tool</h2>
+<p>
+  kabu-koala は一般利用者向けのサービスではありません。当社以外の利用者アカウントは存在せず、
+  第三者が本ツールに自身のアカウントを接続することはできません。したがって、当社が
+  利用者登録を通じて個人情報を取得することはありません。
+  <span class="en">kabu-koala is not a consumer service. There are no user accounts other than our own, and no third party can connect
+  an account to it. Accordingly, we do not collect personal information through any sign-up process.</span>
+</p>
+
+<h2>2. 取得する情報 / Information we obtain</h2>
+<table>
+  <tr><th>情報 / Data</th><th>取得元 / Source</th><th>目的 / Purpose</th></tr>
+  <tr>
+    <td>公開投稿の識別子・本文・投稿者のユーザー名・パーマリンク・投稿日時<br>
+      <span class="en">Public post ID, text, author username, permalink, timestamp</span></td>
+    <td>Threads API<br><code>keyword_search</code></td>
+    <td>返信すべき話題の発見と、返信内容の作成<br>
+      <span class="en">Finding topics worth replying to, and drafting the reply</span></td>
+  </tr>
+  <tr>
+    <td>公開プロフィールのユーザー名・フォロワー数<br>
+      <span class="en">Public profile username and follower count</span></td>
+    <td>Threads API<br><code>profile_discovery</code></td>
+    <td>返信先が実在する発信者かの確認と、返信頻度の抑制<br>
+      <span class="en">Verifying the author is a real publisher and limiting our reply volume</span></td>
+  </tr>
+  <tr>
+    <td>当社自身の投稿と、その表示回数<br>
+      <span class="en">Our own posts and their view counts</span></td>
+    <td>Threads API<br><code>manage_insights</code></td>
+    <td>発信内容の改善<br><span class="en">Improving what we publish</span></td>
+  </tr>
+  <tr>
+    <td>公開されている報道・統計・市場データ<br>
+      <span class="en">Publicly available news, statistics and market data</span></td>
+    <td>各提供元の公開情報<br><span class="en">Public sources</span></td>
+    <td>投稿内容の作成<br><span class="en">Composing posts</span></td>
+  </tr>
+</table>
+<p>
+  当社が Threads API を通じて取得するのは、<strong>Threads 上で誰でも閲覧できる公開情報のみ</strong>です。
+  非公開アカウントの投稿、ダイレクトメッセージ、メールアドレス、電話番号、その他の連絡先情報は
+  一切取得しません。
+  <span class="en">We obtain only information that is publicly visible on Threads. We never obtain posts from private accounts, direct
+  messages, email addresses, phone numbers or any other contact information.</span>
+</p>
+
+<h2>3. 情報の保管 / Storage</h2>
+<p>
+  取得した情報は、当社が管理するサーバー上のデータベースにのみ保存します。外部のクラウド
+  サービスに転載したり、生成AIの学習に用いたりすることはありません。
+  <span class="en">Information we obtain is stored only in a database on a server we control. We do not republish it to external
+  cloud services and we do not use it to train AI models.</span>
+</p>
+
+<h2>4. 第三者への提供 / Sharing</h2>
+<p>
+  当社は、取得した情報を第三者に販売、貸与または提供しません。広告配信、ターゲティング、
+  データブローカーへの提供のいずれも行いません。法令に基づく開示請求があった場合を除きます。
+  <span class="en">We do not sell, rent or otherwise provide the information to third parties. We do not use it for advertising,
+  targeting or data brokerage. The only exception is disclosure required by law.</span>
+</p>
+
+<h2>5. 保存期間と削除 / Retention and deletion</h2>
+<p>
+  取得した公開投稿の情報は、返信の要否を判断し内容を作成するために必要な期間に限り保存し、
+  不要となった時点で削除します。
+  <span class="en">We retain public post data only for as long as it is needed to decide whether to reply and to draft that reply,
+  and delete it once it is no longer needed.</span>
+</p>
+<p>
+  ご自身の投稿に関する情報の削除をご希望の場合は、<a href="mailto:info@poima.co.jp">info@poima.co.jp</a>
+  までご連絡ください。ご本人の投稿であることを確認のうえ、当社が保存している該当データを速やかに削除し、
+  以降その投稿を対象としないよう設定します。当社からの返信の削除をご希望の場合も、同じ窓口で承ります。
+  <span class="en">If you would like data about your posts deleted, contact <a href="mailto:info@poima.co.jp">info@poima.co.jp</a>.
+  After confirming the posts are yours, we will promptly delete the data we hold and exclude those posts going forward. The same
+  address may be used to request removal of a reply we have published.</span>
+</p>
+
+<h2>6. 返信に関する方針 / Our policy on replies</h2>
+<p>
+  当社が他の利用者の投稿に返信する場合、次の制限を自らに課しています。
+  <span class="en">When we reply to another user's post, we impose the following limits on ourselves:</span>
+</p>
+<ul>
+  <li>1日あたり3件を上限とする / at most 3 replies per day</li>
+  <li>同一の投稿者には7日間、再度返信しない / no repeat reply to the same author within 7 days</li>
+  <li>宣伝・外部リンク・勧誘を含めない / no promotion, external links or solicitation</li>
+  <li>投資の予測・推奨・断定的な表現を行わない / no forecasts, recommendations or assertive claims</li>
+  <li>すべての返信は送信前に人間が個別に承認する / every reply is individually approved by a human before it is sent</li>
+</ul>
+
+<h2>7. 本サイトについて / About this website</h2>
+<p>
+  本サイトは静的なページのみで構成され、Cookie の設定やアクセス解析は行いません。
+  ただし、本サイトは GitHub Pages 上で提供されているため、ホスティング事業者である GitHub, Inc. が
+  接続元IPアドレス等のアクセスログを取得する場合があります。
+  <span class="en">This website consists of static pages only; we set no cookies and run no analytics. However, because it is served
+  by GitHub Pages, the hosting provider GitHub, Inc. may collect access logs including IP addresses.</span>
+</p>
+
+<h2>8. 改定 / Changes</h2>
+<p>
+  本ポリシーを改定する場合は、本ページに改定後の内容と制定日を掲載します。
+  <span class="en">If we revise this policy, we will post the revised text and its effective date on this page.</span>
+</p>
+
+<h2>9. お問い合わせ / Contact</h2>
+<table>
+  <tr><th>運営者 / Operator</th><td>株式会社ポイマ / Poima Inc.</td></tr>
+  <tr><th>連絡先 / Contact</th><td><a href="mailto:info@poima.co.jp">info@poima.co.jp</a></td></tr>
+</table>
+
+<footer>
+  <p><a href="/">← kabu-koala について / About kabu-koala</a></p>
+  <p>&copy; 株式会社ポイマ</p>
+</footer>
+
+</main>
+</body>
+</html>
