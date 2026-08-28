@@ -1,2 +1,11 @@
+# 検索結果には出さない（各ページに noindex,nofollow も入れてある）。
+# ただし Meta のクローラだけは通す: App Review の審査官が Sharing Debugger で
+# このURLに到達できることを確認するため（facebookexternalhit は robots.txt に従う）。
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
 User-agent: *
 Disallow: /
